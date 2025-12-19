@@ -1,6 +1,7 @@
 # Data Engineering Pipeline — ETL + CDC (Airflow + dbt + ClickHouse + Debezium)
 
 1. Описание
+   
 Учебный проект реализует полноценный data engineering-конвейер:
 
 - загрузка данных из внешнего PostgreSQL-источника
@@ -11,8 +12,6 @@
 - поддержка трёх режимов загрузки: **Snapshot, Incremental и CDC**
 - историзация измерений по **SCD2**
 - построение витрин (dim/fact)
-
----
 
 2. Состав стека
 
@@ -45,6 +44,7 @@ docker-compose up -d
 
 cp etl/.env.example etl/.env
 
+
 4. Airflow DAGs
 
 - Первичная загрузка данных (Snapshot)
@@ -74,6 +74,7 @@ DAG: cdc_to_dwh
 - обновляет raw层
 - поддерживает SCD2
 - обновляет fact таблицы
+
 
 5. DBT-модели
 
@@ -112,6 +113,7 @@ CDC:
 
 SCD2:
 - ods_dim_card_scd2
+- 
 
 7. CDC (Debezium + Kafka)
 
@@ -123,3 +125,5 @@ SCD2:
 curl http://localhost:8083/connectors
 curl http://localhost:8083/connectors/bank-card-cdc/status
 
+Проект основан на шаблоне:
+https://github.com/Sindbag/de-hw-dwh-boilerplate
