@@ -1,0 +1,84 @@
+[2025-12-19T16:09:51.732+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-12-19T16:09:51.740+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: pg_to_ch_dbt_incremental_dwh.dbt_run_raw_ods manual__2025-12-19T16:09:44.704166+00:00 [queued]>
+[2025-12-19T16:09:51.747+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: pg_to_ch_dbt_incremental_dwh.dbt_run_raw_ods manual__2025-12-19T16:09:44.704166+00:00 [queued]>
+[2025-12-19T16:09:51.749+0000] {taskinstance.py:2856} INFO - Starting attempt 1 of 1
+[2025-12-19T16:09:51.762+0000] {taskinstance.py:2879} INFO - Executing <Task(BashOperator): dbt_run_raw_ods> on 2025-12-19 16:09:44.704166+00:00
+[2025-12-19T16:09:51.767+0000] {standard_task_runner.py:72} INFO - Started process 473 to run task
+[2025-12-19T16:09:51.772+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'pg_to_ch_dbt_incremental_dwh', 'dbt_run_raw_ods', 'manual__2025-12-19T16:09:44.704166+00:00', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/dbt_incremental_dag.py', '--cfg-path', '/tmp/tmp_wta0prn']
+[2025-12-19T16:09:51.776+0000] {standard_task_runner.py:105} INFO - Job 9: Subtask dbt_run_raw_ods
+[2025-12-19T16:09:51.823+0000] {task_command.py:467} INFO - Running <TaskInstance: pg_to_ch_dbt_incremental_dwh.dbt_run_raw_ods manual__2025-12-19T16:09:44.704166+00:00 [running]> on host 08db15633228
+[2025-12-19T16:09:51.909+0000] {taskinstance.py:3122} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='pg_to_ch_dbt_incremental_dwh' AIRFLOW_CTX_TASK_ID='dbt_run_raw_ods' AIRFLOW_CTX_EXECUTION_DATE='2025-12-19T16:09:44.704166+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-19T16:09:44.704166+00:00'
+[2025-12-19T16:09:51.911+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-12-19T16:09:51.923+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-19T16:09:51.925+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/dbt && dbt ls && dbt run --select path:models/raw path:models/ods']
+[2025-12-19T16:09:51.935+0000] {subprocess.py:86} INFO - Output:
+[2025-12-19T16:09:54.170+0000] {subprocess.py:93} INFO - [0m16:09:54  Running with dbt=1.10.16
+[2025-12-19T16:09:54.418+0000] {subprocess.py:93} INFO - [0m16:09:54  Registered adapter: clickhouse=1.9.7
+[2025-12-19T16:09:54.907+0000] {subprocess.py:93} INFO - [0m16:09:54  Found 17 models, 8 sources, 486 macros
+[2025-12-19T16:09:54.911+0000] {subprocess.py:93} INFO - bank_dwh.ods.ods_dim_account
+[2025-12-19T16:09:54.913+0000] {subprocess.py:93} INFO - bank_dwh.ods.ods_dim_card
+[2025-12-19T16:09:54.914+0000] {subprocess.py:93} INFO - bank_dwh.ods.ods_dim_card_scd2
+[2025-12-19T16:09:54.915+0000] {subprocess.py:93} INFO - bank_dwh.ods.ods_dim_customer
+[2025-12-19T16:09:54.916+0000] {subprocess.py:93} INFO - bank_dwh.ods.ods_dim_terminal
+[2025-12-19T16:09:54.917+0000] {subprocess.py:93} INFO - bank_dwh.ods.ods_fact_atm_transaction
+[2025-12-19T16:09:54.918+0000] {subprocess.py:93} INFO - bank_dwh.raw.raw_account
+[2025-12-19T16:09:54.919+0000] {subprocess.py:93} INFO - bank_dwh.raw.raw_card
+[2025-12-19T16:09:54.920+0000] {subprocess.py:93} INFO - bank_dwh.raw.raw_customer
+[2025-12-19T16:09:54.921+0000] {subprocess.py:93} INFO - bank_dwh.raw.raw_terminal
+[2025-12-19T16:09:54.922+0000] {subprocess.py:93} INFO - bank_dwh.raw.raw_transaction
+[2025-12-19T16:09:54.922+0000] {subprocess.py:93} INFO - bank_dwh.raw.raw_transaction_cdc
+[2025-12-19T16:09:54.923+0000] {subprocess.py:93} INFO - bank_dwh.stg.stg_account
+[2025-12-19T16:09:54.924+0000] {subprocess.py:93} INFO - bank_dwh.stg.stg_card
+[2025-12-19T16:09:54.925+0000] {subprocess.py:93} INFO - bank_dwh.stg.stg_customer
+[2025-12-19T16:09:54.926+0000] {subprocess.py:93} INFO - bank_dwh.stg.stg_terminal
+[2025-12-19T16:09:54.926+0000] {subprocess.py:93} INFO - bank_dwh.stg.stg_transaction
+[2025-12-19T16:09:54.927+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_account
+[2025-12-19T16:09:54.928+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_card
+[2025-12-19T16:09:54.929+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_cdc_card
+[2025-12-19T16:09:54.930+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_cdc_transaction
+[2025-12-19T16:09:54.930+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_customer
+[2025-12-19T16:09:54.931+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_terminal
+[2025-12-19T16:09:54.932+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_transaction
+[2025-12-19T16:09:54.933+0000] {subprocess.py:93} INFO - source:bank_dwh.bank_dwh.stg_transaction_cdc
+[2025-12-19T16:09:57.840+0000] {subprocess.py:93} INFO - [0m16:09:57  Running with dbt=1.10.16
+[2025-12-19T16:09:58.133+0000] {subprocess.py:93} INFO - [0m16:09:58  Registered adapter: clickhouse=1.9.7
+[2025-12-19T16:09:58.608+0000] {subprocess.py:93} INFO - [0m16:09:58  Found 17 models, 8 sources, 486 macros
+[2025-12-19T16:09:58.618+0000] {subprocess.py:93} INFO - [0m16:09:58
+[2025-12-19T16:09:58.619+0000] {subprocess.py:93} INFO - [0m16:09:58  Concurrency: 1 threads (target='dev')
+[2025-12-19T16:09:58.621+0000] {subprocess.py:93} INFO - [0m16:09:58
+[2025-12-19T16:09:58.984+0000] {subprocess.py:93} INFO - [0m16:09:58  1 of 12 START sql table model `bank_dwh`.`ods_dim_card_scd2` ................... [RUN]
+[2025-12-19T16:09:59.188+0000] {subprocess.py:93} INFO - [0m16:09:59  1 of 12 OK created sql table model `bank_dwh`.`ods_dim_card_scd2` .............. [[32mOK[0m in 0.20s]
+[2025-12-19T16:09:59.193+0000] {subprocess.py:93} INFO - [0m16:09:59  2 of 12 START sql incremental model `bank_dwh`.`raw_account` ................... [RUN]
+[2025-12-19T16:09:59.387+0000] {subprocess.py:93} INFO - [0m16:09:59  2 of 12 OK created sql incremental model `bank_dwh`.`raw_account` .............. [[32mOK[0m in 0.19s]
+[2025-12-19T16:09:59.391+0000] {subprocess.py:93} INFO - [0m16:09:59  3 of 12 START sql incremental model `bank_dwh`.`raw_card` ...................... [RUN]
+[2025-12-19T16:09:59.534+0000] {subprocess.py:93} INFO - [0m16:09:59  3 of 12 OK created sql incremental model `bank_dwh`.`raw_card` ................. [[32mOK[0m in 0.14s]
+[2025-12-19T16:09:59.538+0000] {subprocess.py:93} INFO - [0m16:09:59  4 of 12 START sql incremental model `bank_dwh`.`raw_customer` .................. [RUN]
+[2025-12-19T16:09:59.681+0000] {subprocess.py:93} INFO - [0m16:09:59  4 of 12 OK created sql incremental model `bank_dwh`.`raw_customer` ............. [[32mOK[0m in 0.14s]
+[2025-12-19T16:09:59.685+0000] {subprocess.py:93} INFO - [0m16:09:59  5 of 12 START sql incremental model `bank_dwh`.`raw_terminal` .................. [RUN]
+[2025-12-19T16:09:59.846+0000] {subprocess.py:93} INFO - [0m16:09:59  5 of 12 OK created sql incremental model `bank_dwh`.`raw_terminal` ............. [[32mOK[0m in 0.16s]
+[2025-12-19T16:09:59.851+0000] {subprocess.py:93} INFO - [0m16:09:59  6 of 12 START sql incremental model `bank_dwh`.`raw_transaction` ............... [RUN]
+[2025-12-19T16:09:59.998+0000] {subprocess.py:93} INFO - [0m16:09:59  6 of 12 OK created sql incremental model `bank_dwh`.`raw_transaction` .......... [[32mOK[0m in 0.14s]
+[2025-12-19T16:10:00.002+0000] {subprocess.py:93} INFO - [0m16:10:00  7 of 12 START sql incremental model `bank_dwh`.`raw_transaction_cdc` ........... [RUN]
+[2025-12-19T16:10:00.145+0000] {subprocess.py:93} INFO - [0m16:10:00  7 of 12 OK created sql incremental model `bank_dwh`.`raw_transaction_cdc` ...... [[32mOK[0m in 0.14s]
+[2025-12-19T16:10:00.149+0000] {subprocess.py:93} INFO - [0m16:10:00  8 of 12 START sql table model `bank_dwh`.`ods_dim_account` ..................... [RUN]
+[2025-12-19T16:10:00.222+0000] {subprocess.py:93} INFO - [0m16:10:00  8 of 12 OK created sql table model `bank_dwh`.`ods_dim_account` ................ [[32mOK[0m in 0.07s]
+[2025-12-19T16:10:00.226+0000] {subprocess.py:93} INFO - [0m16:10:00  9 of 12 START sql table model `bank_dwh`.`ods_dim_card` ........................ [RUN]
+[2025-12-19T16:10:00.297+0000] {subprocess.py:93} INFO - [0m16:10:00  9 of 12 OK created sql table model `bank_dwh`.`ods_dim_card` ................... [[32mOK[0m in 0.07s]
+[2025-12-19T16:10:00.302+0000] {subprocess.py:93} INFO - [0m16:10:00  10 of 12 START sql table model `bank_dwh`.`ods_dim_customer` ................... [RUN]
+[2025-12-19T16:10:00.376+0000] {subprocess.py:93} INFO - [0m16:10:00  10 of 12 OK created sql table model `bank_dwh`.`ods_dim_customer` .............. [[32mOK[0m in 0.07s]
+[2025-12-19T16:10:00.380+0000] {subprocess.py:93} INFO - [0m16:10:00  11 of 12 START sql table model `bank_dwh`.`ods_dim_terminal` ................... [RUN]
+[2025-12-19T16:10:00.453+0000] {subprocess.py:93} INFO - [0m16:10:00  11 of 12 OK created sql table model `bank_dwh`.`ods_dim_terminal` .............. [[32mOK[0m in 0.07s]
+[2025-12-19T16:10:00.457+0000] {subprocess.py:93} INFO - [0m16:10:00  12 of 12 START sql table model `bank_dwh`.`ods_fact_atm_transaction` ........... [RUN]
+[2025-12-19T16:10:00.543+0000] {subprocess.py:93} INFO - [0m16:10:00  12 of 12 OK created sql table model `bank_dwh`.`ods_fact_atm_transaction` ...... [[32mOK[0m in 0.08s]
+[2025-12-19T16:10:00.551+0000] {subprocess.py:93} INFO - [0m16:10:00
+[2025-12-19T16:10:00.552+0000] {subprocess.py:93} INFO - [0m16:10:00  Finished running 6 incremental models, 6 table models in 0 hours 0 minutes and 1.93 seconds (1.93s).
+[2025-12-19T16:10:00.623+0000] {subprocess.py:93} INFO - [0m16:10:00
+[2025-12-19T16:10:00.625+0000] {subprocess.py:93} INFO - [0m16:10:00  [32mCompleted successfully[0m
+[2025-12-19T16:10:00.626+0000] {subprocess.py:93} INFO - [0m16:10:00
+[2025-12-19T16:10:00.627+0000] {subprocess.py:93} INFO - [0m16:10:00  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=12
+[2025-12-19T16:10:01.574+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-12-19T16:10:01.593+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-12-19T16:10:01.596+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=pg_to_ch_dbt_incremental_dwh, task_id=dbt_run_raw_ods, run_id=manual__2025-12-19T16:09:44.704166+00:00, execution_date=20251219T160944, start_date=20251219T160951, end_date=20251219T161001
+[2025-12-19T16:10:01.651+0000] {local_task_job_runner.py:261} INFO - Task exited with return code 0
+[2025-12-19T16:10:01.659+0000] {taskinstance.py:3891} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-19T16:10:01.661+0000] {local_task_job_runner.py:240} INFO - ::endgroup::

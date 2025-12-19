@@ -1,0 +1,26 @@
+{
+  "name": "bank-transaction-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "rc1b-o3ezvcgz5072sgar.mdb.yandexcloud.net",
+    "database.port": "6432",
+    "database.user": "bank_ro",
+    "database.password": "hsepassword!",
+    "database.dbname": "db",
+    "topic.prefix": "bankcdc",
+
+    "schema.include.list": "bank",
+    "table.include.list": "bank.transaction",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "bankcdc_slot",
+    "publication.name": "bankcdc_pub",
+    "publication.autocreate.mode": "disabled",
+
+    "decimal.handling.mode": "double",
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "false"
+  }
+}

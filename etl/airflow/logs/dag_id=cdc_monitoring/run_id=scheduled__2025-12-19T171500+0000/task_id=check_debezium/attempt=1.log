@@ -1,0 +1,17 @@
+[2025-12-19T17:20:03.967+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-12-19T17:20:03.974+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cdc_monitoring.check_debezium scheduled__2025-12-19T17:15:00+00:00 [queued]>
+[2025-12-19T17:20:03.979+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cdc_monitoring.check_debezium scheduled__2025-12-19T17:15:00+00:00 [queued]>
+[2025-12-19T17:20:03.981+0000] {taskinstance.py:2856} INFO - Starting attempt 1 of 1
+[2025-12-19T17:20:03.993+0000] {taskinstance.py:2879} INFO - Executing <Task(PythonOperator): check_debezium> on 2025-12-19 17:15:00+00:00
+[2025-12-19T17:20:03.999+0000] {standard_task_runner.py:72} INFO - Started process 130 to run task
+[2025-12-19T17:20:04.003+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'cdc_monitoring', 'check_debezium', 'scheduled__2025-12-19T17:15:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/cdc_monitoring.py', '--cfg-path', '/tmp/tmpulvp_c0j']
+[2025-12-19T17:20:04.006+0000] {standard_task_runner.py:105} INFO - Job 4: Subtask check_debezium
+[2025-12-19T17:20:04.054+0000] {task_command.py:467} INFO - Running <TaskInstance: cdc_monitoring.check_debezium scheduled__2025-12-19T17:15:00+00:00 [running]> on host ae724e710bc4
+[2025-12-19T17:20:04.256+0000] {taskinstance.py:3122} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='cdc_monitoring' AIRFLOW_CTX_TASK_ID='check_debezium' AIRFLOW_CTX_EXECUTION_DATE='2025-12-19T17:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-19T17:15:00+00:00'
+[2025-12-19T17:20:04.258+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-12-19T17:20:04.296+0000] {python.py:240} INFO - Done. Returned value was: None
+[2025-12-19T17:20:04.301+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-12-19T17:20:04.302+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=cdc_monitoring, task_id=check_debezium, run_id=scheduled__2025-12-19T17:15:00+00:00, execution_date=20251219T171500, start_date=20251219T172003, end_date=20251219T172004
+[2025-12-19T17:20:04.340+0000] {local_task_job_runner.py:261} INFO - Task exited with return code 0
+[2025-12-19T17:20:04.354+0000] {taskinstance.py:3891} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-12-19T17:20:04.360+0000] {local_task_job_runner.py:240} INFO - ::endgroup::
