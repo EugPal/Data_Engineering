@@ -1,7 +1,7 @@
 # Data Engineering Pipeline — Fraud Detection Data Marts (Airflow + dbt + ClickHouse)
 
 1. Описание
-2. 
+
 Учебный проект призван построить аналитические витрины (CDM / DM) для детекции мошеннических операций на основе банковских транзакций.
 
 Фокус задания:
