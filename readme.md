@@ -16,17 +16,28 @@
 2. Архитектура решения
 
 PostgreSQL (source, bank.)
-|
-| (batch / CDC)
+
+
+(batch / CDC)
+
 v
+
 ClickHouse (DWH)
-├── stg
-├── raw
-├── ods
-│ └── ods_fact_atm_transaction
-├── cdm
-│ └── cdm_fraud_cases
+
+── stg
+
+── raw
+
+── ods
+
+ └── ods_fact_atm_transaction
+
+── cdm
+
+ └── cdm_fraud_cases
+
 └── dm
+
 └── dm_fraud_daily
 
 
