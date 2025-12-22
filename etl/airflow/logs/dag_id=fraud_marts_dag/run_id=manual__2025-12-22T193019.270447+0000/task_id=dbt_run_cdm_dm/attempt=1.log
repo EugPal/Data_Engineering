@@ -1,0 +1,36 @@
+[2025-12-22T19:30:28.884+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-12-22T19:30:28.892+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fraud_marts_dag.dbt_run_cdm_dm manual__2025-12-22T19:30:19.270447+00:00 [queued]>
+[2025-12-22T19:30:28.897+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fraud_marts_dag.dbt_run_cdm_dm manual__2025-12-22T19:30:19.270447+00:00 [queued]>
+[2025-12-22T19:30:28.898+0000] {taskinstance.py:2856} INFO - Starting attempt 1 of 1
+[2025-12-22T19:30:28.911+0000] {taskinstance.py:2879} INFO - Executing <Task(BashOperator): dbt_run_cdm_dm> on 2025-12-22 19:30:19.270447+00:00
+[2025-12-22T19:30:28.917+0000] {standard_task_runner.py:72} INFO - Started process 881 to run task
+[2025-12-22T19:30:28.920+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'fraud_marts_dag', 'dbt_run_cdm_dm', 'manual__2025-12-22T19:30:19.270447+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/fraud_marts_gad.py', '--cfg-path', '/tmp/tmpwshlbm4v']
+[2025-12-22T19:30:28.923+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask dbt_run_cdm_dm
+[2025-12-22T19:30:28.998+0000] {task_command.py:467} INFO - Running <TaskInstance: fraud_marts_dag.dbt_run_cdm_dm manual__2025-12-22T19:30:19.270447+00:00 [running]> on host c654b4518b59
+[2025-12-22T19:30:29.054+0000] {taskinstance.py:3122} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fraud_marts_dag' AIRFLOW_CTX_TASK_ID='dbt_run_cdm_dm' AIRFLOW_CTX_EXECUTION_DATE='2025-12-22T19:30:19.270447+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-22T19:30:19.270447+00:00'
+[2025-12-22T19:30:29.056+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-12-22T19:30:29.069+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-22T19:30:29.071+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'dbt run --project-dir /opt/airflow/dbt --profiles-dir /opt/airflow/dbt --select cdm_fraud_cases dm_fraud_daily']
+[2025-12-22T19:30:29.081+0000] {subprocess.py:86} INFO - Output:
+[2025-12-22T19:30:31.235+0000] {subprocess.py:93} INFO - [0m19:30:31  Running with dbt=1.10.16
+[2025-12-22T19:30:31.497+0000] {subprocess.py:93} INFO - [0m19:30:31  Registered adapter: clickhouse=1.9.7
+[2025-12-22T19:30:32.032+0000] {subprocess.py:93} INFO - [0m19:30:32  Found 19 models, 8 sources, 486 macros
+[2025-12-22T19:30:32.036+0000] {subprocess.py:93} INFO - [0m19:30:32
+[2025-12-22T19:30:32.037+0000] {subprocess.py:93} INFO - [0m19:30:32  Concurrency: 1 threads (target='dev')
+[2025-12-22T19:30:32.038+0000] {subprocess.py:93} INFO - [0m19:30:32
+[2025-12-22T19:30:32.357+0000] {subprocess.py:93} INFO - [0m19:30:32  1 of 2 START sql table model `bank_dwh`.`cdm_fraud_cases` ...................... [RUN]
+[2025-12-22T19:30:32.588+0000] {subprocess.py:93} INFO - [0m19:30:32  1 of 2 OK created sql table model `bank_dwh`.`cdm_fraud_cases` ................. [[32mOK[0m in 0.23s]
+[2025-12-22T19:30:32.593+0000] {subprocess.py:93} INFO - [0m19:30:32  2 of 2 START sql table model `bank_dwh`.`dm_fraud_daily` ....................... [RUN]
+[2025-12-22T19:30:32.664+0000] {subprocess.py:93} INFO - [0m19:30:32  2 of 2 OK created sql table model `bank_dwh`.`dm_fraud_daily` .................. [[32mOK[0m in 0.07s]
+[2025-12-22T19:30:32.673+0000] {subprocess.py:93} INFO - [0m19:30:32
+[2025-12-22T19:30:32.674+0000] {subprocess.py:93} INFO - [0m19:30:32  Finished running 2 table models in 0 hours 0 minutes and 0.63 seconds (0.63s).
+[2025-12-22T19:30:32.743+0000] {subprocess.py:93} INFO - [0m19:30:32
+[2025-12-22T19:30:32.744+0000] {subprocess.py:93} INFO - [0m19:30:32  [32mCompleted successfully[0m
+[2025-12-22T19:30:32.745+0000] {subprocess.py:93} INFO - [0m19:30:32
+[2025-12-22T19:30:32.746+0000] {subprocess.py:93} INFO - [0m19:30:32  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+[2025-12-22T19:30:33.580+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-12-22T19:30:33.598+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-12-22T19:30:33.599+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=fraud_marts_dag, task_id=dbt_run_cdm_dm, run_id=manual__2025-12-22T19:30:19.270447+00:00, execution_date=20251222T193019, start_date=20251222T193028, end_date=20251222T193033
+[2025-12-22T19:30:33.630+0000] {local_task_job_runner.py:261} INFO - Task exited with return code 0
+[2025-12-22T19:30:33.642+0000] {taskinstance.py:3891} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-22T19:30:33.643+0000] {local_task_job_runner.py:240} INFO - ::endgroup::
