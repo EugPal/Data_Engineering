@@ -1,0 +1,46 @@
+[34;1m[INFO] Executing SQL from file.[0m
+
+Command history file path: /root/.flink-sql-history
+Flink SQL> CREATE CATALOG IF NOT EXISTS paimon WITH (
+>   'type' = 'paimon',
+>   'warehouse' = 's3a://lake/paimon'
+> )2025-12-25 15:57:31,097 WARN  org.apache.hadoop.metrics2.impl.MetricsConfig                [] - Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+2025-12-25 15:57:31,153 INFO  org.apache.hadoop.metrics2.impl.MetricsSystemImpl            [] - Scheduled Metric snapshot period at 10 second(s).
+2025-12-25 15:57:31,153 INFO  org.apache.hadoop.metrics2.impl.MetricsSystemImpl            [] - s3a-file-system metrics system started
+[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> 2025-12-25 15:57:33,929 INFO  org.apache.hadoop.fs.s3a.S3AInputStream                      [] - Switching to Random IO seek policy
+2025-12-25 15:57:33,954 INFO  org.apache.hadoop.fs.s3a.S3AInputStream                      [] - Switching to Random IO seek policy
+2025-12-25 15:57:34,003 INFO  org.apache.hadoop.fs.s3a.S3AInputStream                      [] - Switching to Random IO seek policy
++------------+-------------+---------+------+--------------+--------+-------------------------+
+|         dt | merchant_id | country |  mcc | gross_amount | tx_cnt |          last_update_ts |
++------------+-------------+---------+------+--------------+--------+-------------------------+
+| 2025-12-24 |       m_005 |      DE | 5411 |     17198.41 |    529 | 2025-12-25 15:39:47.120 |
+| 2025-12-25 |       m_002 |      LT | 5411 |     56986.24 |   1823 | 2025-12-25 15:39:47.120 |
+| 2025-12-25 |       m_003 |      PL | 5999 |     57636.28 |   1858 | 2025-12-25 15:39:47.120 |
+| 2025-12-25 |       m_005 |      DE | 5411 |     58414.23 |   1890 | 2025-12-25 15:39:47.120 |
+| 2025-12-26 |       m_001 |      DE | 5411 |      4172.18 |    168 | 2025-12-25 15:39:47.120 |
+| 2025-12-26 |       m_003 |      PL | 5999 |      4804.87 |    141 | 2025-12-25 15:39:47.120 |
+| 2025-12-24 |       m_001 |      DE | 5411 |     17276.39 |    519 | 2025-12-25 15:39:47.120 |
+| 2025-12-24 |       m_002 |      LT | 5411 |     15646.91 |    520 | 2025-12-25 15:39:47.120 |
+| 2025-12-24 |       m_003 |      PL | 5999 |     16950.92 |    509 | 2025-12-25 15:39:47.120 |
+| 2025-12-24 |       m_004 |      DE | 5999 |     17543.41 |    548 | 2025-12-25 15:39:47.120 |
+| 2025-12-25 |       m_001 |      DE | 5411 |     55139.53 |   1783 | 2025-12-25 15:39:47.120 |
+| 2025-12-25 |       m_004 |      DE | 5999 |     54456.83 |   1822 | 2025-12-25 15:39:47.120 |
+| 2025-12-26 |       m_002 |      LT | 5411 |      4224.10 |    139 | 2025-12-25 15:39:47.120 |
+| 2025-12-26 |       m_004 |      DE | 5999 |      4279.21 |    141 | 2025-12-25 15:39:47.120 |
+| 2025-12-26 |       m_005 |      DE | 5411 |      5517.17 |    150 | 2025-12-25 15:39:47.120 |
++------------+-------------+---------+------+--------------+--------+-------------------------+
+15 rows in set (2.77 seconds)
+
+Flink SQL> 
+Shutting down the session...
+done.

@@ -1,0 +1,34 @@
+[34;1m[INFO] Executing SQL from file.[0m
+
+Command history file path: /root/.flink-sql-history
+Flink SQL> -- Check #1: ODS row count
+> CREATE CATALOG IF NOT EXISTS paimon WITH (
+>   'type' = 'paimon',
+>   'warehouse' = 's3a://lake/paimon'
+> )2025-12-25 16:18:40,687 WARN  org.apache.hadoop.metrics2.impl.MetricsConfig                [] - Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+2025-12-25 16:18:40,746 INFO  org.apache.hadoop.metrics2.impl.MetricsSystemImpl            [] - Scheduled Metric snapshot period at 10 second(s).
+2025-12-25 16:18:40,747 INFO  org.apache.hadoop.metrics2.impl.MetricsSystemImpl            [] - s3a-file-system metrics system started
+[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> 
+> SELECT count(*)2025-12-25 16:18:43,586 INFO  org.apache.hadoop.fs.s3a.S3AInputStream                      [] - Switching to Random IO seek policy
+2025-12-25 16:18:43,609 INFO  org.apache.hadoop.fs.s3a.S3AInputStream                      [] - Switching to Random IO seek policy
+2025-12-25 16:18:43,656 INFO  org.apache.hadoop.fs.s3a.S3AInputStream                      [] - Switching to Random IO seek policy
++--------+
+| EXPR$0 |
++--------+
+|  12540 |
++--------+
+1 row in set (2.75 seconds)
+
+Flink SQL> 
+Shutting down the session...
+done.
