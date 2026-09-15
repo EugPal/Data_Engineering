@@ -1,5 +1,12 @@
 .env
 .venv
+
+# ETL runtime artifacts (dbt build output, Airflow task/scheduler logs)
+etl/dbt/logs/
+etl/dbt/target/
+etl/airflow/logs/
+etl/airflow/plugins/
+
 simple-etl/dbt/logs/*
 simple-etl/dbt/target/**
 simple-etl/airflow/logs/*
