@@ -1,0 +1,75 @@
+# =====================================================================
+# Local development override.
+#
+# The upstream docker-compose.yml expects an external managed PostgreSQL
+# source that is no longer reachable. This override adds a self-contained,
+# seeded local source (`postgres-src`) with logical replication enabled so
+# the Airflow ETL DAGs and Debezium CDC can be run locally.
+#
+# Compose loads this file automatically alongside docker-compose.yml.
+# =====================================================================
+services:
+  postgres-src:
+    image: postgres:16
+    container_name: postgres-src-bank
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_wal_senders=10"
+      - "-c"
+      - "max_replication_slots=10"
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: bank
+      POSTGRES_DB: bank_src
+    volumes:
+      - pg_src_data:/var/lib/postgresql/data
+      - ./postgres_init:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    networks:
+      - bank-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bank -d bank_src"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Give Zookeeper a healthcheck and make Kafka wait for it, then let Kafka
+  # and Debezium self-heal from any transient startup ordering issues.
+  zookeeper:
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/2181' 2>/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  kafka:
+    restart: unless-stopped
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+
+  debezium:
+    restart: unless-stopped
+
+  # The base image has no `ps` (procps), so the upstream healthcheck always
+  # reports unhealthy. Use a procps-free check that scans /proc instead.
+  cdc-consumer:
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "python -c \"import glob,sys; sys.exit(0 if any(b'cdc_consumer_multi' in open(f,'rb').read() for f in glob.glob('/proc/[0-9]*/cmdline')) else 1)\""
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  airflow:
+    depends_on:
+      - clickhouse
+      - postgres-src
+
+volumes:
+  pg_src_data:

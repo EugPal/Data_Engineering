@@ -1,0 +1,25 @@
+{
+  "name": "bank-card-cdc-local",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "postgres-src",
+    "database.port": "5432",
+    "database.user": "bank",
+    "database.password": "bank",
+    "database.dbname": "bank_src",
+    "topic.prefix": "bankcdc",
+
+    "schema.include.list": "bank",
+    "table.include.list": "bank.card",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "bankcdc_slot_card_local",
+    "publication.name": "bankcdc_pub",
+    "publication.autocreate.mode": "disabled",
+
+    "snapshot.mode": "never",
+    "tombstones.on.delete": "false"
+  }
+}
