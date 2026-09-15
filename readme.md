@@ -29,20 +29,26 @@
 
 3. Запуск
 
-cd simple-etl
-docker-compose up -d
+Локальный запуск полностью самодостаточный: вместо недоступного внешнего
+PostgreSQL поднимается локальный источник `postgres-src`, засеянный тестовыми
+данными (`etl/postgres_init/`) с включённой логической репликацией для CDC.
+
+    cd etl
+    cp .env.example .env          # значения по умолчанию указывают на postgres-src
+    docker compose up -d
 
 После запуска доступны сервисы:
 
-- Airflow: http://localhost:8080
-- ClickHouse HTTP: http://localhost:8123
+- Airflow: http://localhost:8080 (admin / admin)
+- ClickHouse HTTP: http://localhost:8123 (airflow / airflow)
 - Kafka: localhost:9092
 - Debezium REST: http://localhost:8083
 - Metabase: http://localhost:3000
+- Источник PostgreSQL: localhost:5432 (bank / bank, БД bank_src)
 
-Переменные окружения (.env):
-
-cp etl/.env.example etl/.env
+Примечание для Cloud Agent: установка Docker, настройка storage-драйвера
+(fuse-overlayfs), сетевые правки моста и подъём стека автоматизированы в
+`.cursor/install.sh` и `.cursor/start.sh` (см. `.cursor/environment.json`).
 
 
 4. Airflow DAGs
