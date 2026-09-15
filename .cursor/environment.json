@@ -1,0 +1,19 @@
+{
+  "name": "ETL + CDC (Airflow / dbt / ClickHouse / Debezium)",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "compose-logs",
+      "command": "cd etl && sudo docker compose logs -f"
+    }
+  ],
+  "ports": [
+    { "name": "Airflow", "port": 8080 },
+    { "name": "ClickHouse HTTP", "port": 8123 },
+    { "name": "Metabase", "port": 3000 },
+    { "name": "Debezium REST", "port": 8083 },
+    { "name": "Kafka", "port": 9092 },
+    { "name": "Source Postgres", "port": 5432 }
+  ]
+}
