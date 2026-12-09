@@ -1,4 +1,4 @@
-# Data Engineering Pipeline — ETL + CDC (Airflow + dbt + ClickHouse + Debezium)
+# Data Engineering Pipeline - ETL + CDC (Airflow + dbt + ClickHouse + Debezium)
 
 1. Описание
    
